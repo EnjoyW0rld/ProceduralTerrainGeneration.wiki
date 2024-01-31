@@ -1,2 +1,2 @@
-Welcome to the ProceduralTerrainGeneration showcase!
+# Welcome to the ProceduralTerrainGeneration showcase!
 
