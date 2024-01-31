@@ -1,4 +1,5 @@
 # Welcome to the ProceduralTerrainGeneration showcase!
+![image](https://github.com/EnjoyW0rld/ProceduralTerrainGeneration/assets/94446951/cf592b38-6726-4319-8af7-358e4cc67d3a)
 
 ## Introduction
 Project was made as final delivery for the "Minor Skilled" at the Saxion University of the Applied Science.
