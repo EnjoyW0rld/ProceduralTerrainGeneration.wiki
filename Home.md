@@ -12,7 +12,24 @@ Caves are being located through all the depth of the underground level and are b
 ## Optimisation
 In project are used compute shaders to lower the calculation time of the generation algorithm. Compute shader is calculating both surface and cave levels. This allowed to to make computation 6 times faster on average.  
 ## Scripts
+Bellow will be listed main scripts (in bold) used in the project with some of the core functions (in italic)
+
 **MarchingCubes.cs** - provides all the necessary functions to create a mesh from a 3 dimensional grid of floats or ints
+* _GetMeshMarchingCubes(int[,,] grid)_ - Returns mesh build based on the passed in grid values
+* _GetDataMarchingCubes(int[,,] grid)_ - Returns lists with vertices positions and faces building order based on the value passed in the grid
+
 **CaveLTree.cs** - functions to create a consistent cave system and utilities for easy modification of the points on the grid
-  _CreateCave(...)_ - function takes grid as one of the arguments and writes generated cave into it
-  _DrawLine(...)_ - used fill in the surface between two points with values that represent solid ground. Writes result to the passed grid
+  * _CreateCave(...)_ - function takes grid as one of the arguments and writes generated cave into it
+  * _DrawLine(...)_ - used fill in the surface between two points with values that represent solid ground. Writes result to the passed grid
+
+**BiomesManager.cs** - generates and allows to sample texture created using Voronoi grid algorithm
+ * _GetBiomeFloatNum(Vector3 sample)_ - return value between 0 and 1 based on the passed position. Returned value is being determined on the generated texture
+
+**PropsPlacer.cs** - used to place misc objects on the surface of the terrain
+ * _PlaceObjects(...)_ - Randomly places designated amount of objects, type of object being placed depends on the biome it is placed in
+
+**SmoothedTerrain.cs** - General script invoking all the generative functions and instantiates calculated mesh
+ * _GenerateSurfaceAndCave()_ - function responsible for generating surface and cave levels
+
+**TerrainGridCreation.compute** - compute shader with Perlin noise and FBM functions
+ * _CSMain(uint3 id : SV_DispatchThreadID)_ - the only kernel in the shader, generates surface and isolated caves, writes calculated result in float compute buffer
