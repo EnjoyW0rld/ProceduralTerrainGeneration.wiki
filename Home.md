@@ -6,3 +6,5 @@ Project was made as final delivery for the "Minor Skilled" at the Saxion Univers
 Goal of this project was to study procedural generation. As a final goal I chose to create a scene in Unity with procedurally generated terrain with surface and underground levels.
 ### Surface level
 Surface level consists of two biomes. The first biome uses Perlin noise for generation and has a big height difference, generating a mountain-like appearance. It has steep slopes and pointy tops of the hills. The second biome is way more neutral, it has small bumps with smooth transitions between them and uses Fractal Brownian motion for creation. Biomes are being placed based on the mask map that was generated using Voronoi grid algorithm.
+### Underground level
+Caves are being located through all the depth of the underground level and are being generated using multiple approaches. First, it is utilizing 3D Perlin noise to create different isolated caves. Second, it has an algorithm called “L-tree algorithm” which is used to create a cave system that would start from the ground level and go deeper creating more sleeves and twisted paths.
