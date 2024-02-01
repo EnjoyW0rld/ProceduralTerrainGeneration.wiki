@@ -11,3 +11,8 @@ Caves are being located through all the depth of the underground level and are b
 ![image](https://github.com/EnjoyW0rld/ProceduralTerrainGeneration/assets/94446951/78263087-aeb3-41be-bbc9-131e757443c6)
 ## Optimisation
 In project are used compute shaders to lower the calculation time of the generation algorithm. Compute shader is calculating both surface and cave levels. This allowed to to make computation 6 times faster on average.  
+## Scripts
+**MarchingCubes.cs** - provides all the necessary functions to create a mesh from a 3 dimensional grid of floats or ints
+**CaveLTree.cs** - functions to create a consistent cave system and utilities for easy modification of the points on the grid
+  _CreateCave(...)_ - function takes grid as one of the arguments and writes generated cave into it
+  _DrawLine(...)_ - used fill in the surface between two points with values that represent solid ground. Writes result to the passed grid
